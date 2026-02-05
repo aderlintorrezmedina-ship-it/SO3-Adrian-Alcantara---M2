@@ -1,0 +1,62 @@
+Comandos usados practica 1
+============================================
+# Actualización de repositorios y del sistema operativo
+sudo dnf update -y
+
+# Listado de repositorios activos (incluyendo EPEL)
+dnf repolist
+
+# Búsqueda de la herramienta en el caché
+dnf search bashtop
+
+# Desinstalación completa de la herramienta
+sudo dnf remove bashtop -y
+
+# Eliminación de dependencias huérfanas y limpieza de caché
+sudo dnf autoremove -y
+
+
+
+Comandos usados practica 2
+============================================
+# Configuración de tareas programadas (Cron)
+# Se agregaron las siguientes líneas usando 'sudo crontab -e':
+# 0 23 * * * dnf update -y (Actualización diaria 11:00 PM)
+# 0 3 * * 0 reboot (Reinicio semanal Domingos 3:00 AM)
+sudo crontab -l
+
+# Ejecución de tarea programada con 'at'
+# Crear archivo de prueba para demostrar eliminación
+touch /tmp/archivo_prueba.txt
+ls /tmp/archivo_prueba.txt
+
+# Programar eliminación para dentro de 1 minuto
+echo "rm /tmp/archivo_prueba.txt" | at now + 1 minute
+
+# Verificación de la cola de tareas y resultado posterior
+atq
+ls /tmp/archivo_prueba.txt
+
+
+
+Comandos usados practica 3
+============================================
+# Identificación del nuevo disco de 20GB (Tipo NVMe)
+lsblk
+
+# Formatear el disco con sistema de archivos ext4
+sudo mkfs.ext4 /dev/nvme0n2
+
+# Crear punto de montaje en el Escritorio y montar unidad
+mkdir -p ~/Desktop/disco_nuevo
+sudo mount /dev/nvme0n2 ~/Desktop/disco_nuevo
+
+# Crear archivo de identificación en la unidad montada
+sudo touch ~/Desktop/disco_nuevo/AdrianAlcantara.txt
+
+# Desmontar de la ruta inicial y montar en el directorio /mnt
+sudo umount ~/Desktop/disco_nuevo
+sudo mount /dev/nvme0n2 /mnt
+
+# Verificación final de la persistencia de los datos
+ls /mnt
